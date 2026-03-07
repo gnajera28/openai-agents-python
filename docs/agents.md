@@ -311,6 +311,8 @@ Supplying a list of tools doesn't always mean the LLM will use a tool. You can f
 3. `none`, which requires the LLM to _not_ use a tool.
 4. Setting a specific string e.g. `my_tool`, which requires the LLM to use that specific tool.
 
+When you use OpenAI Responses built-in tools, some `tool_choice` strings target the built-in tool type rather than a function name. For example, if the agent has a [`ComputerTool`][agents.tool.ComputerTool], setting `tool_choice="computer"` or `tool_choice="computer_use"` forces the built-in computer tool on GA-capable models. If you are still using the older `computer-use-preview` model IDs, the SDK keeps using the preview selector automatically for compatibility.
+
 ```python
 from agents import Agent, Runner, function_tool, ModelSettings
 

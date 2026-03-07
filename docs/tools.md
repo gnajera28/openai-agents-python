@@ -117,6 +117,10 @@ Local runtime tools require you to supply implementations:
 -   [`ApplyPatchTool`][agents.tool.ApplyPatchTool]: implement [`ApplyPatchEditor`][agents.editor.ApplyPatchEditor] to apply diffs locally.
 -   Local shell skills are available with `ShellTool(environment={"type": "local", "skills": [...]})`.
 
+When you pair [`ComputerTool`][agents.tool.ComputerTool] with an OpenAI Responses model, the SDK wires your local computer implementation to OpenAI's built-in computer tool on supported models. For example, [`gpt-5.4`](https://developers.openai.com/api/docs/models/gpt-5.4) uses the GA Responses computer tool automatically, while older `computer-use-preview` model IDs continue to use the preview wire shape. In both cases, you still provide the same local [`Computer`][agents.computer.Computer] or [`AsyncComputer`][agents.computer.AsyncComputer] implementation.
+
+If you want a fresh computer instance per run, pass a [`ComputerProvider`][agents.tool.ComputerProvider] with `create` / `dispose` hooks instead of a shared singleton. See [`examples/tools/computer_use.py`](https://github.com/openai/openai-agents-python/tree/main/examples/tools/computer_use.py) for both patterns.
+
 ```python
 from agents import Agent, ApplyPatchTool, ShellTool
 from agents.computer import AsyncComputer
